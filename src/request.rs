@@ -131,7 +131,7 @@ impl Request {
     /// boilerplate.
     pub fn connection(&self) -> Option<&str> {
         if let Some(headers) = self.headers() {
-            return headers.get("Connection").map(|v| v.as_ref())            
+            return headers.get("connection").map(|v| v.as_ref())            
         }
 
         None
