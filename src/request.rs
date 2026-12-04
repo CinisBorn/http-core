@@ -124,16 +124,4 @@ impl Request {
     pub fn body(&self) -> Option<&[u8]> {
         self.body.as_deref()
     }
-
-    /// Returns the `Connection` header of request if any.
-    /// 
-    /// This is an utility for help callers to reduce 
-    /// boilerplate.
-    pub fn connection(&self) -> Option<&str> {
-        if let Some(headers) = self.headers() {
-            return headers.get("connection").map(|v| v.as_ref())            
-        }
-
-        None
-    }
 }
