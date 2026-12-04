@@ -167,7 +167,7 @@ pub trait ResponseData {
     /// # use std::collections::HashMap;
     /// # use http_core::response::Response;
     /// # use crate::http_core::response::ResponseData;
-    /// let mut res = Response::new();
+    /// let mut res = Response::default();
     /// res.set_headers(HashMap::new());
     /// ```
     /// You can define a pre-defined set of headers:
@@ -175,7 +175,7 @@ pub trait ResponseData {
     /// # use std::collections::HashMap;
     /// # use http_core::response::Response;
     /// # use crate::http_core::response::ResponseData;
-    /// let mut res = Response::new();
+    /// let mut res = Response::default();
     /// let mut headers = HashMap::new();
     ///
     /// headers.insert(
@@ -190,7 +190,7 @@ pub trait ResponseData {
     /// ```no_run
     /// # use http_core::response::Response;
     /// # use crate::http_core::response::ResponseData;
-    /// let mut response = Response::new();
+    /// let mut response = Response::default();
     /// response.set_body(Some(b"Hello World!"))
     /// ```
     fn set_body(&mut self, value: Option<&[u8]>);
@@ -199,7 +199,7 @@ pub trait ResponseData {
     /// # use http_core::response::StatusCode;
     /// # use http_core::response::Response;
     /// # use crate::http_core::response::ResponseData;
-    /// let mut response = Response::new();
+    /// let mut response = Response::default();
     /// response.set_status(StatusCode::Ok);
     /// ```
     fn set_status(&mut self, value: StatusCode);
