@@ -26,13 +26,18 @@ impl Header {
     }
 
     /// Inserts a single *key* and *value* into `Header`.
+    /// The header key is formatted in lowercase.
     /// 
     /// Note that if you insert an existing key, its value is replaced.
-    pub fn insert_header(&mut self, values: (String, String)) {
-        self.headers.insert(values.0, values.1);
+    pub fn insert_header(&mut self, values: (&str, &str)) {
+        self.headers.insert(
+            values.0.to_lowercase(), 
+            values.1.to_lowercase()
+        );
     }
 
-    /// Inserts multiples headers into `Header`.
+    /// Inserts multiples headers into `Header`. The header key 
+    /// is formatted in lowercase.
     /// 
     /// Note that if you insert an existing key, its value is replaced.
     /// ```no_run
@@ -41,13 +46,18 @@ impl Header {
     /// # fn main() {
     /// let mut header = Header::new();
     /// header.insert_headers(vec![
-    ///     ("Content-Length".to_string(),  "10".to_string()),
-    ///     ("Host".to_string(), "127.0.0.1".to_string()),
-    ///     ("Connection".to_string(), "close".to_string())
+    ///     ("Content-Length", "10"),
+    ///     ("Host", "127.0.0.1"),
+    ///     ("Connection", "close")
     /// ])
     /// # }
     /// ```
-    pub fn insert_headers(&mut self, values: Vec<(String, String)>) {
+    pub fn insert_headers(&mut self, values: Vec<(&str, &str)>) {
+        let values = values.iter().map(|value| {(
+            value.0.to_lowercase(), 
+            value.1.to_lowercase()
+        )});
+        
         self.headers.extend(values);
     }
 
@@ -65,19 +75,16 @@ mod test {
     fn insert_headers_successfully() {
         let mut header = Header::new();
 
-        header.insert_header((
-            String::from("Connection"),
-            String::from("close")
-        ));
+        header.insert_header(("connection","close"));
 
-        assert!(header.check_key("Connection"));
+        assert!(header.check_key("connection"));
 
         header.insert_headers(vec![
-            (String::from("Content-Length"), String::from("10")),
-            (String::from("Host"), String::from("127.0.0.1"))
+            ("Content-Length", "10"),
+            ("Host", "127.0.0.1")
         ]);
 
-        assert!(header.check_key("Content-Length"));
-        assert!(header.check_key("Host"));
+        assert!(header.check_key("content-length"));
+        assert!(header.check_key("host"));
     }
 }
