@@ -7,6 +7,7 @@ use std::collections::HashMap;
 /// The `Header` type provides an abstraction over HTTP 
 /// headers used by both [`Response`] and [`Request`],
 /// providing tools for headers management.
+#[derive(Debug)]
 pub struct Header {
     headers: HashMap<String, String>
 }

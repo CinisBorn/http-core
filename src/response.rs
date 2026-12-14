@@ -1,6 +1,6 @@
 //! Contains necessary types, utilities and tools for HTTP Response handling.
 
-use crate::Method;
+use crate::{Method, headers::Header};
 use std::collections::HashMap;
 
 /// The response status code.
@@ -115,7 +115,7 @@ impl StatusCode {
 /// with no header and no message body.
 pub struct Response {
     status: StatusCode,
-    headers: HashMap<String, String>,
+    headers: Header,
     body: Option<Vec<u8>>,
 }
 
@@ -123,7 +123,7 @@ impl Default for Response {
     fn default() -> Self {
         Self {
             status: StatusCode::Ok,
-            headers: HashMap::new(),
+            headers: Header::new(),
             body: None,
         }
     }
@@ -153,7 +153,7 @@ impl Response {
     /// res.set_headers(headers);
     /// ```
     pub fn set_headers(&mut self, value: HashMap<String, String>) {
-        self.headers = value;
+        self.headers = Header::from(value);
     }
     /// Sets the [`Response`] body.
     /// ```no_run
@@ -175,7 +175,7 @@ impl Response {
         self.status = value;
     }
     /// Gets a mutable reference to the response headers.
-    pub fn headers_mut(&mut self) -> &mut HashMap<String, String> {
+    pub fn headers_mut(&mut self) -> &mut Header {
         &mut self.headers
     }
     /// Gets a referece to the [`Response`] body.
@@ -187,7 +187,7 @@ impl Response {
         &self.status
     }
     /// Gets a reference to the [`Response`] headers.
-    pub fn headers(&self) -> &HashMap<String, String> {
+    pub fn headers(&self) -> &Header {
         &self.headers
     }
 }
