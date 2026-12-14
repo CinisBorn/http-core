@@ -1,6 +1,10 @@
 [package]
 name = "http-core"
-version = "0.5.0"
+version = "0.1.0"
 edition = "2024"
+readme = "README.md"
+license = "MIT"
+description = "HTTP/1.1 core types"
+keywords = ["HTTP/1.1", "HTTP", "core-features"]
 
 [dependencies]
