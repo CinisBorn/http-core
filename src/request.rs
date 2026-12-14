@@ -26,7 +26,7 @@ impl HttpVersion {
     /// 
     /// `version` is case sensitive:
     /// ```no_run
-    /// # use http_core::request::HttpVersion;
+    /// # use cinis_http_core::request::HttpVersion;
     /// assert_eq!(HttpVersion::from("HTTP/1.1"), HttpVersion::V1) // it works 
     /// ```
     /// If it's not possible create a `HttpVersion` from a `String`, the

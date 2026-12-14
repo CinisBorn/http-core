@@ -30,7 +30,7 @@ impl Method {
     /// 
     /// The `method` parameter is case-insensitive:
     /// ```no_run
-    /// # use http_core::Method;
+    /// # use cinis_http_core::Method;
     /// assert_eq!(Method::to_method("GET"), Some(Method::GET));
     /// assert_eq!(Method::to_method("Get"), Some(Method::GET));
     /// assert_eq!(Method::to_method("get"), Some(Method::GET));

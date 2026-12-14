@@ -165,16 +165,16 @@ pub trait ResponseData {
     ///
     /// ```no_run
     /// # use std::collections::HashMap;
-    /// # use http_core::response::Response;
-    /// # use crate::http_core::response::ResponseData;
+    /// # use cinis_http_core::response::Response;
+    /// # use crate::cinis_http_core::response::ResponseData;
     /// let mut res = Response::default();
     /// res.set_headers(HashMap::new());
     /// ```
     /// You can define a pre-defined set of headers:
     /// ```no_run
     /// # use std::collections::HashMap;
-    /// # use http_core::response::Response;
-    /// # use crate::http_core::response::ResponseData;
+    /// # use cinis_http_core::response::Response;
+    /// # use crate::cinis_http_core::response::ResponseData;
     /// let mut res = Response::default();
     /// let mut headers = HashMap::new();
     ///
@@ -188,17 +188,17 @@ pub trait ResponseData {
     fn set_headers(&mut self, value: HashMap<String, String>);
     /// Sets the [`Response`] body.
     /// ```no_run
-    /// # use http_core::response::Response;
-    /// # use crate::http_core::response::ResponseData;
+    /// # use cinis_http_core::response::Response;
+    /// # use crate::cinis_http_core::response::ResponseData;
     /// let mut response = Response::default();
     /// response.set_body(Some(b"Hello World!"))
     /// ```
     fn set_body(&mut self, value: Option<&[u8]>);
     /// Sets the [`Response`] status code.
     /// ```no_run
-    /// # use http_core::response::StatusCode;
-    /// # use http_core::response::Response;
-    /// # use crate::http_core::response::ResponseData;
+    /// # use cinis_http_core::response::StatusCode;
+    /// # use cinis_http_core::response::Response;
+    /// # use crate::cinis_http_core::response::ResponseData;
     /// let mut response = Response::default();
     /// response.set_status(StatusCode::Ok);
     /// ```
