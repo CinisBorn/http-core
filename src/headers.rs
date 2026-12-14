@@ -67,6 +67,31 @@ impl Header {
     }
 }
 
+#[cfg(feature = "header-utilities")]
+impl Header {
+    /// Checks the value of *Connection* header.
+    /// 
+    /// If *Connection* header value is `close`, `true`
+    /// is returned. Otherwise `false` is returned.
+    /// 
+    /// Note that `false` is returned in all scenarios
+    /// different from `Connection = "close"`.
+    pub fn should_close_conn(&self) -> bool {
+        let value = self.headers.get("connection");
+        
+        match value {
+            Some(v) => {
+                if v.to_lowercase() == "close" {
+                    return true
+                } 
+
+                false
+            },
+            None => return false
+        }
+    }
+}
+
 #[cfg(test)]
 mod test {
     use super::*;
@@ -86,5 +111,15 @@ mod test {
 
         assert!(header.check_key("content-length"));
         assert!(header.check_key("host"));
+    }
+
+    #[test]
+    #[cfg(feature = "header-utilities")]
+    fn should_close_conn_detects_correctly() {
+        let mut header = Header::new();
+        
+        assert!(!header.should_close_conn());
+        header.insert_header(("Connection", "close"));
+        assert!(header.should_close_conn())
     }
 }
