@@ -130,7 +130,7 @@ impl Default for Response {
 }
 
 impl Response {
-    /// Sets the headers of HTTP Response.
+    /// Sets the HTTP Response headers.
     ///
     /// ```no_run
     /// # use std::collections::HashMap;
