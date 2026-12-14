@@ -55,3 +55,28 @@ impl Header {
         self.headers.contains_key(key)
     }
 }
+
+#[cfg(test)]
+mod test {
+    use super::*;
+
+    #[test]
+    fn insert_headers_successfully() {
+        let mut header = Header::new();
+
+        header.insert_header((
+            String::from("Connection"),
+            String::from("close")
+        ));
+
+        assert!(header.check_key("Connection"));
+
+        header.insert_headers(vec![
+            (String::from("Content-Length"), String::from("10")),
+            (String::from("Host"), String::from("127.0.0.1"))
+        ]);
+
+        assert!(header.check_key("Content-Length"));
+        assert!(header.check_key("Host"));
+    }
+}
