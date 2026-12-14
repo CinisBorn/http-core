@@ -129,44 +129,12 @@ impl Default for Response {
     }
 }
 
-impl ResponseData for Response {
-    fn set_headers(&mut self, value: HashMap<String, String>) {
-        self.headers = value;
-    }
-
-    fn set_body(&mut self, value: Option<&[u8]>) {
-        self.body = value.map(|l| l.to_vec());
-    }
-
-    fn set_status(&mut self, value: StatusCode) {
-        self.status = value;
-    }
-
-    fn headers_mut(&mut self) -> &mut HashMap<String, String> {
-        &mut self.headers
-    }
-
-    fn body(&self) -> Option<&Vec<u8>> {
-        self.body.as_ref()
-    }
-
-    fn status(&self) -> &StatusCode {
-        &self.status
-    }
-
-    fn headers(&self) -> &HashMap<String, String> {
-        &self.headers
-    }
-}
-
-/// Defines fundamental data handling behavior to [`Response`]
-pub trait ResponseData {
+impl Response {
     /// Sets the headers of HTTP Response.
     ///
     /// ```no_run
     /// # use std::collections::HashMap;
     /// # use cinis_http_core::response::Response;
-    /// # use crate::cinis_http_core::response::ResponseData;
     /// let mut res = Response::default();
     /// res.set_headers(HashMap::new());
     /// ```
@@ -174,7 +142,6 @@ pub trait ResponseData {
     /// ```no_run
     /// # use std::collections::HashMap;
     /// # use cinis_http_core::response::Response;
-    /// # use crate::cinis_http_core::response::ResponseData;
     /// let mut res = Response::default();
     /// let mut headers = HashMap::new();
     ///
@@ -185,30 +152,42 @@ pub trait ResponseData {
     ///
     /// res.set_headers(headers);
     /// ```
-    fn set_headers(&mut self, value: HashMap<String, String>);
+    pub fn set_headers(&mut self, value: HashMap<String, String>) {
+        self.headers = value;
+    }
     /// Sets the [`Response`] body.
     /// ```no_run
     /// # use cinis_http_core::response::Response;
-    /// # use crate::cinis_http_core::response::ResponseData;
     /// let mut response = Response::default();
     /// response.set_body(Some(b"Hello World!"))
     /// ```
-    fn set_body(&mut self, value: Option<&[u8]>);
+    pub fn set_body(&mut self, value: Option<&[u8]>) {
+        self.body = value.map(|l| l.to_vec());
+    }
     /// Sets the [`Response`] status code.
     /// ```no_run
     /// # use cinis_http_core::response::StatusCode;
     /// # use cinis_http_core::response::Response;
-    /// # use crate::cinis_http_core::response::ResponseData;
     /// let mut response = Response::default();
     /// response.set_status(StatusCode::Ok);
     /// ```
-    fn set_status(&mut self, value: StatusCode);
+    pub fn set_status(&mut self, value: StatusCode) {
+        self.status = value;
+    }
     /// Gets a mutable reference to the response headers.
-    fn headers_mut(&mut self) -> &mut HashMap<String, String>;
+    pub fn headers_mut(&mut self) -> &mut HashMap<String, String> {
+        &mut self.headers
+    }
     /// Gets a referece to the [`Response`] body.
-    fn body(&self) -> Option<&Vec<u8>>;
+    pub fn body(&self) -> Option<&Vec<u8>> {
+        self.body.as_ref()
+    }
     /// Gets a reference to the [`Response`] status code.
-    fn status(&self) -> &StatusCode;
+    pub fn status(&self) -> &StatusCode {
+        &self.status
+    }
     /// Gets a reference to the [`Response`] headers.
-    fn headers(&self) -> &HashMap<String, String>;
+    pub fn headers(&self) -> &HashMap<String, String> {
+        &self.headers
+    }
 }
