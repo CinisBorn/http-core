@@ -51,6 +51,7 @@ impl Header {
         self.headers.extend(values);
     }
 
+    /// Checks if the given key exists
     pub fn check_key(&self, key: &str) -> bool {
         self.headers.contains_key(key)
     }
