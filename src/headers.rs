@@ -50,4 +50,8 @@ impl Header {
     pub fn insert_headers(&mut self, values: Vec<(String, String)>) {
         self.headers.extend(values);
     }
+
+    pub fn check_key(&self, key: &str) -> bool {
+        self.headers.contains_key(key)
+    }
 }
