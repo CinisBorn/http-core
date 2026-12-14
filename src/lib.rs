@@ -2,6 +2,7 @@
 
 pub mod request;
 pub mod response;
+pub mod headers;
 
 /// Supported HTTP methods
 #[derive(Debug, PartialEq, Eq, Clone, Copy)]
