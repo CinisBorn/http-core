@@ -36,6 +36,28 @@ impl Header {
         );
     }
 
+    /// Inserts a single header with a list value.
+    /// 
+    /// ```no_run
+    /// # use cinis_http_core::headers::Header;
+    /// # fn main() {
+    /// let mut header = Header::new();
+    /// 
+    /// header.insert_header_values((
+    ///     "Allow", 
+    ///     vec!["GET", "POST", "UPDATE"]
+    /// ));
+    /// 
+    /// // insert value is something like: allow: GET, POST, UPDATE.
+    /// # }
+    /// ```
+    pub fn insert_header_values(&mut self, value: (&str, Vec<&str>)) {
+        self.headers.insert(
+            value.0.to_lowercase(), 
+            value.1.join(",")
+        );
+    }
+    
     /// Inserts multiples headers into `Header`. The header key 
     /// is formatted in lowercase.
     /// 
@@ -49,7 +71,7 @@ impl Header {
     ///     ("Content-Length", "10"),
     ///     ("Host", "127.0.0.1"),
     ///     ("Connection", "close")
-    /// ])
+    /// ]);
     /// # }
     /// ```
     pub fn insert_headers(&mut self, values: Vec<(&str, &str)>) {
@@ -157,5 +179,23 @@ mod test {
         assert!(!header.should_close_conn());
         header.insert_header(("Connection", "close"));
         assert!(header.should_close_conn())
+    }
+
+    #[test]
+    fn insert_header_values() {
+        let mut header = Header::new();
+        
+        header.insert_header_values((
+            "Allow",
+            vec!["GET", "POST", "UPDATE"]
+        ));
+
+        let value = header.get("allow").unwrap();
+        let mut value = value.split(",");
+
+        assert_eq!("GET", value.next().unwrap());
+        assert_eq!("POST", value.next().unwrap());
+        assert_eq!("UPDATE", value.next().unwrap());
+
     }
 }
