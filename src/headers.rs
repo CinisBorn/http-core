@@ -70,6 +70,12 @@ impl Header {
     pub fn len(&self) -> usize {
         self.headers.len()
     }
+
+    /// Returns `true` if the `Header` is empty.
+    /// Otherwise, returns `false`.
+    pub fn is_empty(&self) -> bool {
+        self.headers.is_empty()
+    }
 }
 
 impl<'a> IntoIterator for &'a Header {
