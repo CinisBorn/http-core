@@ -72,6 +72,15 @@ impl Header {
     }
 }
 
+impl<'a> IntoIterator for &'a Header {
+    type Item = (&'a String, &'a String);
+    type IntoIter = std::collections::hash_map::Iter<'a, String, String>;
+    
+    fn into_iter(self) -> Self::IntoIter {
+        self.headers.iter()
+    }
+}
+
 #[cfg(feature = "header-utilities")]
 impl Header {
     /// Checks the value of *Connection* header.
