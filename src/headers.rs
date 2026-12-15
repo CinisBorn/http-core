@@ -82,6 +82,16 @@ impl Header {
     pub fn get(&self, key: &str) -> Option<&str> {
        self.headers.get(key).map(|v| v.as_str())
     }
+
+    /// Gets a reference to the internal [`HashMap`].
+    ///
+    /// This type provides an additional layer of indirection
+    /// between the caller and the internal `HashMap` for
+    /// simplicity. However, you may need functionality from
+    /// `HashMap` that is not yet provided by the `Header` type.
+    pub fn as_hashmap(&self) -> &HashMap<String, String> {
+        &self.headers
+    }
 }
 
 impl<'a> IntoIterator for &'a Header {
