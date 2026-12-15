@@ -1,8 +1,6 @@
 //! Request types, utilities and tools.
 
-use std::collections::HashMap;
-
-use crate::Method;
+use crate::{Method, headers::Header};
 
 /// Supported HTTP versions. 
 /// 
@@ -92,7 +90,7 @@ impl RequestLine {
 #[derive(Debug)]
 pub struct Request {
     start_line: RequestLine,
-    headers: Option<HashMap<String, String>>,
+    headers: Option<Header>,
     body: Option<Vec<u8>>,
 }
 
@@ -100,7 +98,7 @@ impl Request {
     /// Builds a new `Request` instance.
     pub fn build(
         start_line: RequestLine,
-        headers: Option<HashMap<String, String>>,
+        headers: Option<Header>,
         body: Option<Vec<u8>>,
     ) -> Self {
         Self {
@@ -116,7 +114,7 @@ impl Request {
     }
 
     /// Returns a reference to the request [`Headers`].
-    pub fn headers(&self) -> Option<&HashMap<String, String>> {
+    pub fn headers(&self) -> Option<&Header> {
         self.headers.as_ref()
     }
 
