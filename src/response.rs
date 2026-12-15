@@ -1,6 +1,6 @@
 //! Contains necessary types, utilities and tools for HTTP Response handling.
 
-use crate::{Method, headers::Header};
+use crate::headers::Header;
 use std::collections::HashMap;
 
 /// The response status code.
@@ -36,7 +36,7 @@ pub enum StatusCode {
     /// 
     /// The server knows the method, but the target 
     /// resource doesn't support this method.
-    MethodNotAllowed(Vec<Method>),
+    MethodNotAllowed,
     /// The HTTP status code `408`.
     /// 
     /// The request expired. The connection will be closed.
@@ -88,7 +88,7 @@ impl StatusCode {
             Self::NotModified => 304.to_string(),
             Self::BadRequest => 400.to_string(),
             Self::NotFound => 404.to_string(),
-            Self::MethodNotAllowed(_) => 405.to_string(),
+            Self::MethodNotAllowed => 405.to_string(),
             Self::RequestTimeout => 408.to_string(),
             Self::LengthRequired => 411.to_string(),
             Self::ContentTooLarge => 413.to_string(),
