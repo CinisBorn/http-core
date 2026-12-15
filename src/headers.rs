@@ -65,6 +65,11 @@ impl Header {
     pub fn check_key(&self, key: &str) -> bool {
         self.headers.contains_key(key)
     }
+
+    /// Gets the length of `Header`.
+    pub fn len(&self) -> usize {
+        self.headers.len()
+    }
 }
 
 #[cfg(feature = "header-utilities")]
