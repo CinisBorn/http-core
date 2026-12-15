@@ -76,6 +76,12 @@ impl Header {
     pub fn is_empty(&self) -> bool {
         self.headers.is_empty()
     }
+
+    /// Gets a corresponding header with a given key,
+    /// if any.
+    pub fn get(&self, key: &str) -> Option<&str> {
+       self.headers.get(key).map(|v| v.as_str())
+    }
 }
 
 impl<'a> IntoIterator for &'a Header {
