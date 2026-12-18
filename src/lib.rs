@@ -1,8 +1,8 @@
 #![doc = include_str!("../README.md")]
 
+pub mod headers;
 pub mod request;
 pub mod response;
-pub mod headers;
 
 /// Supported HTTP methods
 #[derive(Debug, PartialEq, Eq, Clone, Copy)]
@@ -23,12 +23,12 @@ pub enum Method {
     /// The PUT method.
     PUT,
     /// The HEAD method.
-    HEAD
+    HEAD,
 }
 
 impl Method {
     /// Converts a [`&str`] into a [`Method`].
-    /// 
+    ///
     /// The `method` parameter is case-insensitive:
     /// ```no_run
     /// # use cinis_http_core::Method;
@@ -38,10 +38,10 @@ impl Method {
     /// assert_eq!(Method::to_method("GeT"), Some(Method::GET));
     /// // ...
     /// ```
-    /// 
-    /// Returns `None` if the provided value doesn't 
+    ///
+    /// Returns `None` if the provided value doesn't
     /// match a supported method:
-    /// 
+    ///
     /// - `get`
     /// - `head`
     /// - `put`
@@ -50,38 +50,38 @@ impl Method {
     /// - `connect`
     /// - `post`
     /// - `options`
-    /// 
-    /// # Custom methods 
-    /// 
-    /// Custom methods are not supported in the present moment, although 
+    ///
+    /// # Custom methods
+    ///
+    /// Custom methods are not supported in the present moment, although
     /// this crate may support in the future.
     pub fn to_method(method: &str) -> Option<Method> {
         match method.to_uppercase().as_str() {
-            "GET"     => Some(Method::GET),
-            "HEAD"    => Some(Method::HEAD),
-            "PUT"     => Some(Method::PUT),
-            "PATCH"   => Some(Method::PATCH),
-            "DELETE"  => Some(Method::DELETE),
+            "GET" => Some(Method::GET),
+            "HEAD" => Some(Method::HEAD),
+            "PUT" => Some(Method::PUT),
+            "PATCH" => Some(Method::PATCH),
+            "DELETE" => Some(Method::DELETE),
             "CONNECT" => Some(Method::CONNECT),
-            "POST"    => Some(Method::POST),
+            "POST" => Some(Method::POST),
             "OPTIONS" => Some(Method::OPTIONS),
             _ => None,
         }
     }
 
     /// Converts a [`Method`] into [`&str`].
-    /// 
+    ///
     /// The returned value is in uppercase.
     pub fn to_str(&self) -> &str {
         match self {
             Method::CONNECT => "CONNECT",
-            Method::DELETE  => "DELETE",
-            Method::GET     => "GET",
-            Method::HEAD    => "HEAD",
+            Method::DELETE => "DELETE",
+            Method::GET => "GET",
+            Method::HEAD => "HEAD",
             Method::OPTIONS => "OPTIONS",
-            Method::PATCH   => "PATCH",
-            Method::POST    => "POST",
-            Method::PUT     => "PUT",
+            Method::PATCH => "PATCH",
+            Method::POST => "POST",
+            Method::PUT => "PUT",
         }
     }
 }

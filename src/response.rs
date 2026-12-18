@@ -4,77 +4,77 @@ use crate::headers::Header;
 use std::collections::HashMap;
 
 /// The response status code.
-/// 
-/// Contains variants representing HTTP status code. This `enum` is 
+///
+/// Contains variants representing HTTP status code. This `enum` is
 /// not exhaustive and it may support new status code in the future.
 #[derive(Debug, Clone)]
 pub enum StatusCode {
     /// The HTTP status code `200`.
-    /// 
+    ///
     /// Represents a successful request.
     Ok,
     /// The HTTP status code `204`.
-    /// 
-    /// Represents a successful request, but there 
-    /// is not content send back in the response 
+    ///
+    /// Represents a successful request, but there
+    /// is not content send back in the response
     /// body.
     NoContent,
     /// The HTTP status code `304`.
-    /// 
-    /// requested resource has not changed since 
+    ///
+    /// requested resource has not changed since
     /// the version the client already has.
     NotModified,
     /// The HTTP status code `400`.
-    /// 
+    ///
     /// Represents an error from client-side.
     BadRequest,
     /// The HTTP status code `404`.
-    /// 
+    ///
     /// The requested resource was not found.
     NotFound,
     /// The HTTP status code `405`.
-    /// 
-    /// The server knows the method, but the target 
+    ///
+    /// The server knows the method, but the target
     /// resource doesn't support this method.
     MethodNotAllowed,
     /// The HTTP status code `408`.
-    /// 
+    ///
     /// The request expired. The connection will be closed.
     RequestTimeout,
-    /// The HTTP status code `411` 
-    /// 
-    /// The request contains a message body, but neither the 
+    /// The HTTP status code `411`
+    ///
+    /// The request contains a message body, but neither the
     /// `Transfer-Encoding` nor `Content-Length` header is present.
     LengthRequired,
     /// The HTTP status code `413`.
-    /// 
+    ///
     /// The message body is too large.
     ContentTooLarge,
     /// The HTTP status code `431`.
-    /// 
+    ///
     /// There are two scenarions where this error can be returned:
-    /// 
+    ///
     /// - The request header size is too large.
     /// - The header is numerous.
     RequestHeaderFieldsTooLarge,
     /// The HTTP status code `414`.
-    /// 
+    ///
     /// The request uri is too large/long.
     UriTooLong,
     /// HTTP status code `505`.
-    /// 
+    ///
     /// The HTTP version is not supported by server.
     HttpVersionNotSupported,
     /// The HTTP status code `500`.
-    /// 
-    /// A server-side error occuried. 
+    ///
+    /// A server-side error occuried.
     InternalServerError,
     /// The HTTP status code `501`..  
-    /// 
-    /// The message body encoding is not supported. 
+    ///
+    /// The message body encoding is not supported.
     NotImplemented,
     /// The HTTP status code `503`.
-    /// 
+    ///
     /// The server is busy.
     ServiceUnavailable,
 }
@@ -97,21 +97,21 @@ impl StatusCode {
             Self::InternalServerError => 500.to_string(),
             Self::NotImplemented => 501.to_string(),
             Self::ServiceUnavailable => 503.to_string(),
-            Self::HttpVersionNotSupported => 505.to_string()
+            Self::HttpVersionNotSupported => 505.to_string(),
         }
     }
 }
 
 #[derive(Debug)]
 /// A HTTP response.
-/// 
-/// The response contains information about the state of resource, request 
+///
+/// The response contains information about the state of resource, request
 /// and so on...
-/// 
+///
 /// A `Response` is initialized with: [`Response::default`]. The caller may
 /// set a `body`, `header` and [`StatusCode`].
-/// 
-/// By default, the response status code is [`StatusCode::Ok`] 
+///
+/// By default, the response status code is [`StatusCode::Ok`]
 /// with no header and no message body.
 pub struct Response {
     status: StatusCode,
