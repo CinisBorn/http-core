@@ -3,8 +3,6 @@
 use crate::{Method, headers::Header};
 
 /// Supported HTTP versions.
-///
-///
 #[derive(Debug, PartialEq, Clone)]
 pub enum HttpVersion {
     /// The HTTP/1.1 version.

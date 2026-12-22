@@ -61,6 +61,12 @@ pub enum StatusCode {
     ///
     /// The request uri is too large/long.
     UriTooLong,
+    /// The HTTP status code `415`.
+    ///
+    /// The server refuses to process the 
+    /// request because its content format 
+    /// is unsupported.
+    UnsupportedMediaType,
     /// HTTP status code `505`.
     ///
     /// The HTTP version is not supported by server.
@@ -93,6 +99,7 @@ impl StatusCode {
             Self::LengthRequired => 411.to_string(),
             Self::ContentTooLarge => 413.to_string(),
             Self::UriTooLong => 414.to_string(),
+            Self::UnsupportedMediaType => 415.to_string(),
             Self::RequestHeaderFieldsTooLarge => 431.to_string(),
             Self::InternalServerError => 500.to_string(),
             Self::NotImplemented => 501.to_string(),
