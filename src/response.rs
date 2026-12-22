@@ -2,6 +2,7 @@
 
 mod status;
 
+use crate::Method;
 use crate::headers::Header;
 pub use crate::response::status::StatusCode;
 
@@ -36,7 +37,9 @@ impl Response {
             body: None,
         }
     }
+}
 
+impl Response {
     /// Sets the [`Response`] body.
     /// ```no_run
     /// # use cinis_http_core::response::Response;
@@ -79,5 +82,87 @@ impl Response {
     /// Gets a reference to the [`Response`] headers.
     pub fn headers(&self) -> &Header {
         &self.headers
+    }
+
+    /// Determines whether the response is allowed to
+    /// contain a message body.
+    ///
+    /// A response cannot contain a message body when:
+    ///
+    /// - The corresponding request method is `HEAD`.
+    /// - The response status is `204 No Content`.
+    /// - The response status is `304 Not Modified`.
+    ///
+    /// This method only determines whether message content
+    /// is permitted. It does not modify the response or handle
+    /// message framing.
+    ///
+    /// # Returns
+    ///
+    /// - `true` if the response can contain a message body.
+    /// - `false` otherwise.
+    pub fn allows_body(&self, method: &Method) -> bool {
+        if *method == Method::HEAD {
+            return false;
+        }
+
+        if self.status == StatusCode::NoContent {
+            return false;
+        }
+
+        if self.status == StatusCode::NotModified {
+            return false;
+        }
+
+        true
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn head_request_cannot_have_body() {
+        let response = Response::new();
+
+        assert!(!response.allows_body(&Method::HEAD));
+    }
+
+    #[test]
+    fn no_content_response_cannot_have_body() {
+        let mut response = Response::new();
+        response.set_status(StatusCode::NoContent);
+
+        assert!(!response.allows_body(&Method::GET));
+    }
+
+    #[test]
+    fn not_modified_response_cannot_have_body() {
+        let mut response = Response::new();
+        response.set_status(StatusCode::NotModified);
+
+        assert!(!response.allows_body(&Method::GET));
+    }
+
+    #[test]
+    fn methods_can_have_body() {
+        let response = Response::new();
+
+        let methods = [
+            Method::GET,
+            Method::POST,
+            Method::PUT,
+            Method::DELETE,
+            Method::PATCH,
+            Method::OPTIONS,
+        ];
+
+        for method in methods {
+            assert!(
+                response.allows_body(&method),
+                "{method:?} should allow a response body"
+            );
+        }
     }
 }
