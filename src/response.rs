@@ -5,8 +5,6 @@ mod status;
 use crate::headers::Header;
 pub use crate::response::status::StatusCode;
 
-use std::collections::HashMap;
-
 #[derive(Debug)]
 /// A HTTP response.
 ///
@@ -38,31 +36,7 @@ impl Response {
             body: None,
         }
     }
-    /// Sets the HTTP Response headers.
-    ///
-    /// ```no_run
-    /// # use std::collections::HashMap;
-    /// # use cinis_http_core::response::Response;
-    /// let mut res = Response::default();
-    /// res.set_headers(HashMap::new());
-    /// ```
-    /// You can define a pre-defined set of headers:
-    /// ```no_run
-    /// # use std::collections::HashMap;
-    /// # use cinis_http_core::response::Response;
-    /// let mut res = Response::default();
-    /// let mut headers = HashMap::new();
-    ///
-    /// headers.insert(
-    ///     "Content-Type".to_string(),
-    ///     "application/json".to_string()
-    /// );
-    ///
-    /// res.set_headers(headers);
-    /// ```
-    pub fn set_headers(&mut self, value: HashMap<String, String>) {
-        self.headers = Header::from(value);
-    }
+
     /// Sets the [`Response`] body.
     /// ```no_run
     /// # use cinis_http_core::response::Response;
