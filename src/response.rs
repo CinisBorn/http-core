@@ -67,11 +67,12 @@ impl Response {
     /// ```no_run
     /// # use cinis_http_core::response::Response;
     /// let mut response = Response::default();
-    /// response.set_body(Some(b"Hello World!"))
+    /// response.set_body(b"Hello World!")
     /// ```
-    pub fn set_body(&mut self, value: Option<&[u8]>) {
-        self.body = value.map(|l| l.to_vec());
+    pub fn set_body(&mut self, body: impl Into<Vec<u8>>) {
+        self.body = Some(body.into());
     }
+
     /// Sets the [`Response`] status code.
     /// ```no_run
     /// # use cinis_http_core::response::StatusCode;
