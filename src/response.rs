@@ -87,9 +87,10 @@ impl Response {
         &mut self.headers
     }
     /// Gets a referece to the [`Response`] body.
-    pub fn body(&self) -> Option<&Vec<u8>> {
-        self.body.as_ref()
+    pub fn body(&self) -> Option<&[u8]> {
+        self.body.as_deref()
     }
+
     /// Gets a reference to the [`Response`] status code.
     pub fn status(&self) -> &StatusCode {
         &self.status
