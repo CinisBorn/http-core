@@ -12,6 +12,12 @@ pub struct Header {
     headers: HashMap<String, String>,
 }
 
+impl Default for Header {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl Header {
     /// Creates a new empty `Header` instance.
     pub fn new() -> Self {
@@ -133,14 +139,8 @@ impl Header {
         let value = self.headers.get("connection");
 
         match value {
-            Some(v) => {
-                if v.to_lowercase() == "close" {
-                    return true;
-                }
-
-                false
-            }
-            None => return false,
+            Some(v) => v.to_lowercase() == "close",
+            None => false,
         }
     }
 }

@@ -63,8 +63,8 @@ pub enum StatusCode {
     UriTooLong,
     /// The HTTP status code `415`.
     ///
-    /// The server refuses to process the 
-    /// request because its content format 
+    /// The server refuses to process the
+    /// request because its content format
     /// is unsupported.
     UnsupportedMediaType,
     /// HTTP status code `505`.
@@ -75,7 +75,7 @@ pub enum StatusCode {
     ///
     /// A server-side error occuried.
     InternalServerError,
-    /// The HTTP status code `501`..  
+    /// The HTTP status code `501`..
     ///
     /// The message body encoding is not supported.
     NotImplemented,
