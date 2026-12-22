@@ -92,6 +92,11 @@ impl Response {
         self.body.as_deref()
     }
 
+    /// Clear the message body
+    pub fn clear_body(&mut self) {
+        self.body = None;
+    }
+    
     /// Gets a reference to the [`Response`] status code.
     pub fn status(&self) -> &StatusCode {
         &self.status
