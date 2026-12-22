@@ -2,7 +2,7 @@
 ///
 /// Contains variants representing HTTP status code. This `enum` is
 /// not exhaustive and it may support new status code in the future.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Copy)]
 pub enum StatusCode {
     /// The HTTP status code `200`.
     ///

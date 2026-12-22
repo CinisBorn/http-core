@@ -96,11 +96,12 @@ impl Response {
     pub fn clear_body(&mut self) {
         self.body = None;
     }
-    
+
     /// Gets a reference to the [`Response`] status code.
-    pub fn status(&self) -> &StatusCode {
-        &self.status
+    pub fn status(&self) -> StatusCode {
+        self.status
     }
+
     /// Gets a reference to the [`Response`] headers.
     pub fn headers(&self) -> &Header {
         &self.headers
