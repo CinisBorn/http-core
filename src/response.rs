@@ -26,15 +26,18 @@ pub struct Response {
 
 impl Default for Response {
     fn default() -> Self {
+        Self::new()
+    }
+}
+
+impl Response {
+    pub fn new() -> Self {
         Self {
             status: StatusCode::Ok,
             headers: Header::new(),
             body: None,
         }
     }
-}
-
-impl Response {
     /// Sets the HTTP Response headers.
     ///
     /// ```no_run
