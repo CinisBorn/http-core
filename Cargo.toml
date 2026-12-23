@@ -6,6 +6,7 @@ readme = "README.md"
 license = "MIT"
 description = "HTTP/1.1 core types"
 keywords = ["HTTP11", "HTTP", "core-features"]
+repository = "https://github.com/CinisBorn/http-core"
 
 [features]
 header-utilities = []
