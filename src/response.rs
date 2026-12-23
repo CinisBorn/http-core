@@ -116,6 +116,28 @@ impl Response {
 
         true
     }
+
+    /// Determines whether the response is allowed
+    /// to contain a Content-Length header.
+    ///
+    /// A Content-Length header must not be included
+    /// when the response status is `204 No Content`.
+    ///
+    /// For `HEAD` and `304 Not Modified` responses,
+    /// the header is permitted, provided its value
+    /// follows the requirements defined by HTTP
+    /// semantics.
+    ///
+    /// This method only determines whether the header
+    /// is permitted. It does not calculate or validate its value.
+    ///
+    /// # Returns
+    ///
+    /// - `true` if the Content-Length header is permitted.
+    /// - `false` otherwise.
+    pub fn allows_content_length(&self) -> bool {
+        self.status != StatusCode::NoContent
+    }
 }
 
 #[cfg(test)]
@@ -162,6 +184,34 @@ mod tests {
             assert!(
                 response.allows_body(&method),
                 "{method:?} should allow a response body"
+            );
+        }
+    }
+
+    #[test]
+    fn content_length_is_not_allowed_for_no_content() {
+        let mut response = Response::new();
+        response.set_status(StatusCode::NoContent);
+
+        assert!(!response.allows_content_length());
+    }
+
+    #[test]
+    fn content_length_is_allowed_for_other_statuses() {
+        let statuses = [
+            StatusCode::Ok,
+            StatusCode::Created,
+            StatusCode::Accepted,
+            StatusCode::NotModified,
+        ];
+
+        for status in statuses {
+            let mut response = Response::new();
+            response.set_status(status);
+
+            assert!(
+                response.allows_content_length(),
+                "{status:?} should allow Content-Length"
             );
         }
     }
