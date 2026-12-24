@@ -75,6 +75,19 @@ impl HttpVersion {
     }
 }
 
+impl std::fmt::Display for HttpVersion {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::V0_9 => write!(f, "HTTP/0.9"),
+            Self::V1_0 => write!(f, "HTTP/1.0"),
+            Self::V1_1 => write!(f, "HTTP/1.1"),
+            Self::V2 => write!(f, "HTTP/2"),
+            Self::V3 => write!(f, "HTTP/3"),
+            Self::Unsupported(version) => write!(f, "{version}"),
+        }
+    }
+}
+
 #[derive(Debug)]
 /// The request line.
 ///
