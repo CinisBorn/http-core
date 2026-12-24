@@ -27,19 +27,50 @@ pub enum HttpVersion {
 }
 
 impl HttpVersion {
-    /// Creates a [`HttpVersion`] from a `String`.
+    /// Converts an HTTP version string into its
+    /// corresponding [`HttpVersion`] variant.
     ///
-    /// `version` is case sensitive:
-    /// ```no_run
-    /// # use cinis_http_core::request::HttpVersion;
-    /// assert_eq!(HttpVersion::from("HTTP/1.1"), HttpVersion::V1) // it works
+    /// Recognizes the following HTTP versions:
+    /// - `HTTP/0.9`
+    /// - `HTTP/1.0`
+    /// - `HTTP/1.1`
+    /// - `HTTP/2`
+    /// - `HTTP/3`
+    ///
+    /// Any unrecognized version is preserved in
+    /// [`HttpVersion::Unsupported`].
+    ///
+    /// # Arguments
+    ///
+    /// * `version` - The HTTP version string to
+    /// convert.
+    ///
+    /// # Returns
+    ///
+    /// The corresponding [`HttpVersion`] variant, or
+    /// [`HttpVersion::Unsupported`] if the version
+    /// is not recognized.
+    ///
+    /// # Examples
+    ///
     /// ```
-    /// If it's not possible create a `HttpVersion` from a `String`, the
-    /// [`HttpVersion::Unsupported`] variant is returned.
-    pub fn from(version: &str) -> Self {
+    /// let version = HttpVersion::from_http_version("HTTP/1.1");
+    /// assert_eq!(version, HttpVersion::V1_1);
+    ///
+    /// let version = HttpVersion::from_http_version("HTTP/2");
+    /// assert_eq!(version, HttpVersion::V2);
+    ///
+    /// let version = HttpVersion::from_http_version("HTTP/4");
+    /// assert_eq!(version, HttpVersion::Unsupported("HTTP/4".to_string()));
+    /// ```
+    pub fn from_http_version(version: &str) -> Self {
         match version {
-            "HTTP/1.1" => HttpVersion::V1_1,
-            v => HttpVersion::Unsupported(v.to_string()),
+            "HTTP/0.9" => Self::V0_9,
+            "HTTP/1.0" => Self::V1_0,
+            "HTTP/1.1" => Self::V1_1,
+            "HTTP/2"   => Self::V2,
+            "HTTP/3"   => Self::V3,
+            v => Self::Unsupported(v.to_string()),
         }
     }
 }
