@@ -20,7 +20,7 @@ pub use crate::response::status::StatusCode;
 pub struct Response {
     status: StatusCode,
     headers: Header,
-    body: Option<Vec<u8>>,
+    body: Vec<u8>,
 }
 
 impl Default for Response {
@@ -34,7 +34,7 @@ impl Response {
         Self {
             status: StatusCode::Ok,
             headers: Header::new(),
-            body: None,
+            body: Vec::new(),
         }
     }
 }
@@ -47,7 +47,7 @@ impl Response {
     /// response.set_body(b"Hello World!")
     /// ```
     pub fn set_body(&mut self, body: impl Into<Vec<u8>>) {
-        self.body = Some(body.into());
+        self.body = body.into();
     }
 
     /// Sets the [`Response`] status code.
@@ -65,13 +65,13 @@ impl Response {
         &mut self.headers
     }
     /// Gets a referece to the [`Response`] body.
-    pub fn body(&self) -> Option<&[u8]> {
-        self.body.as_deref()
+    pub fn body(&self) -> &[u8] {
+        &self.body
     }
 
     /// Clear the message body
     pub fn clear_body(&mut self) {
-        self.body = None;
+        self.body = Vec::new();
     }
 
     /// Gets a reference to the [`Response`] status code.
