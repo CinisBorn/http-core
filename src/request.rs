@@ -5,15 +5,24 @@ use crate::{Method, headers::Header};
 /// Supported HTTP versions.
 #[derive(Debug, PartialEq, Clone)]
 pub enum HttpVersion {
-    /// The HTTP/1.1 version.
-    ///
-    /// Older version such as HTTP/0.9 or HTTP/1.0 won't
-    /// be supported in the future.
-    V1,
+    /// HTTP/0.9
+    V0_9,
+
+    /// HTTP/1.0
+    V1_0,
+
+    /// HTTP/1.1
+    V1_1,
+
+    /// HTTP/2
+    V2,
+
+    /// HTTP/3
+    V3,
+
     /// Unsupported HTTP version.
     ///
-    /// This variant carries the unsupported
-    /// HTTP version.
+    /// This variant carries the unsupported HTTP version.
     Unsupported(String),
 }
 
@@ -29,7 +38,7 @@ impl HttpVersion {
     /// [`HttpVersion::Unsupported`] variant is returned.
     pub fn from(version: &str) -> Self {
         match version {
-            "HTTP/1.1" => HttpVersion::V1,
+            "HTTP/1.1" => HttpVersion::V1_1,
             v => HttpVersion::Unsupported(v.to_string()),
         }
     }
