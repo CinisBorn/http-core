@@ -42,7 +42,7 @@ impl HttpVersion {
     ///
     /// # Arguments
     ///
-    /// * `version` - The HTTP version string to
+    /// `version` - The HTTP version string to
     /// convert.
     ///
     /// # Returns
@@ -54,6 +54,8 @@ impl HttpVersion {
     /// # Examples
     ///
     /// ```
+    /// # use cinis_http_core::request::HttpVersion;
+    ///
     /// let version = HttpVersion::from_http_version("HTTP/1.1");
     /// assert_eq!(version, HttpVersion::V1_1);
     ///
@@ -68,8 +70,57 @@ impl HttpVersion {
             "HTTP/0.9" => Self::V0_9,
             "HTTP/1.0" => Self::V1_0,
             "HTTP/1.1" => Self::V1_1,
-            "HTTP/2"   => Self::V2,
-            "HTTP/3"   => Self::V3,
+            "HTTP/2" => Self::V2,
+            "HTTP/3" => Self::V3,
+            v => Self::Unsupported(v.to_string()),
+        }
+    }
+
+    /// Converts a TLS Application-Layer Protocol
+    /// Negotiation (ALPN) identifier into its
+    /// corresponding [`HttpVersion`] variant.
+    ///
+    /// Recognizes the following ALPN identifiers:
+    ///
+    /// - `http/1.1` for HTTP/1.1.
+    /// - `h2` for HTTP/2 over TLS.
+    /// - `h3` for HTTP/3.
+    ///
+    /// Any unrecognized identifier is preserved in
+    /// [`HttpVersion::Unsupported`].
+    ///
+    /// # Arguments
+    ///
+    /// `identifier` - The ALPN protocol identifier
+    /// to convert.
+    ///
+    /// # Returns
+    ///
+    /// The corresponding [`HttpVersion`] variant, or
+    /// [`HttpVersion::Unsupported`] if the identifier
+    /// is not recognized.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use cinis_http_core::request::HttpVersion;
+    /// let version = HttpVersion::from_alpn("h2");
+    /// assert_eq!(version, HttpVersion::V2);
+    ///
+    /// let version = HttpVersion::from_alpn("h3");
+    /// assert_eq!(version, HttpVersion::V3);
+    ///
+    /// let version = HttpVersion::from_alpn("unknown");
+    /// assert_eq!(
+    ///     version,
+    ///     HttpVersion::Unsupported("unknown".to_string())
+    /// );
+    /// ```
+    pub fn from_alpn(identifier: &str) -> Self {
+        match identifier {
+            "http/1.1" => Self::V1_1,
+            "h2" => Self::V2,
+            "h3" => Self::V3,
             v => Self::Unsupported(v.to_string()),
         }
     }
