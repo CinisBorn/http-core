@@ -193,16 +193,16 @@ impl RequestLine {
 pub struct Request {
     start_line: RequestLine,
     header: Header,
-    body: Option<Vec<u8>>,
+    body: Vec<u8>,
 }
 
 impl Request {
     /// Builds a new `Request` instance.
-    pub fn build(start_line: RequestLine, body: Option<Vec<u8>>) -> Self {
+    pub fn build(start_line: RequestLine) -> Self {
         Self {
             start_line,
             header: Header::new(),
-            body,
+            body: Vec::new(),
         }
     }
 
@@ -217,7 +217,7 @@ impl Request {
     }
 
     /// Returns a reference to the request message body.
-    pub fn body(&self) -> Option<&[u8]> {
-        self.body.as_deref()
+    pub fn body(&self) -> &[u8] {
+        &self.body
     }
 }
