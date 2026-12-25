@@ -139,14 +139,10 @@ impl std::fmt::Display for HttpVersion {
     }
 }
 
-#[derive(Debug)]
-/// The request line.
+/// Represents the start line of an HTTP/1.1 request.
 ///
-/// It contains information about the HTTP version,
-/// method and target of [`Request`].
-///
-/// See more at
-/// [RFC 9112](https://www.rfc-editor.org/rfc/rfc9112.html#name-message)
+/// Contains the HTTP method, request target, and HTTP version.
+#[derive(Debug, Clone, PartialEq)]
 pub struct RequestLine {
     version: HttpVersion,
     method: Method,
@@ -154,30 +150,26 @@ pub struct RequestLine {
 }
 
 impl RequestLine {
-    /// Builds a new instance of `RequestLine`.
-    pub fn build(version: HttpVersion, method: Method, target: &str) -> Self {
+    /// Creates a new `RequestLine`.
+    pub fn new(version: HttpVersion, method: Method, target: impl Into<String>) -> Self {
         Self {
             version,
             method,
-            target: target.to_string(),
+            target: target.into(),
         }
     }
 
-    /// Returns the HTTP method of [`Request`].
-    ///
-    /// See more at [`Method`].
+    /// Returns the HTTP method.
     pub fn method(&self) -> Method {
         self.method
     }
 
-    /// Returns a reference to the target resource
-    /// of [`Request`].
+    /// Returns the request target.
     pub fn target(&self) -> &str {
         &self.target
     }
 
-    /// Returns a reference to the HTTP
-    /// version of [`Request`]
+    /// Returns the HTTP version.
     pub fn version(&self) -> &HttpVersion {
         &self.version
     }
