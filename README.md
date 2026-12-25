@@ -1,14 +1,24 @@
-# Description
+# cinis-http-core
 
-This crate provides types, traits, and utilities for handling HTTP.
+## Description
 
-It exposes two main types: `Request` and `Response`, 
-along with additional types such as `Method` and `StatusCode`.
+`cinis-http-core` provides core types and functionality for working with HTTP, with a primary focus on **HTTP/1.1**.
 
-# Goal
+The crate exposes common HTTP types, including:
 
-The main goal is to provide common types and utilities that can be 
-shared across projects that need to handle HTTP requests and responses, 
-without introducing unnecessary complexity.
+- `Request` and `Response`
+- `Method` and `StatusCode`
+- HTTP headers and related types
+- Other utilities for handling HTTP messages
 
-The crate focuses exclusively on core HTTP functionality.
+## Goal
+
+The goal of this crate is to provide reusable HTTP/1.1 types and functionality that can be shared across projects without introducing unnecessary complexity or dependencies.
+
+The crate focuses on core HTTP functionality rather than providing a complete HTTP implementation.
+
+## Compatibility
+
+The crate also contains some types related to HTTP/2 and HTTP/3. Their presence is unintentional, as the crate is designed around HTTP/1.1.
+
+These types are retained for backward compatibility and will not be removed.
