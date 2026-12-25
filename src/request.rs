@@ -190,11 +190,11 @@ pub struct Request {
 
 impl Request {
     /// Builds a new `Request` instance.
-    pub fn build(start_line: RequestLine) -> Self {
+    pub fn build(start_line: RequestLine, header: Header, body: Vec<u8>) -> Self {
         Self {
             start_line,
-            header: Header::new(),
-            body: Vec::new(),
+            header,
+            body,
         }
     }
 
